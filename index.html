@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOMA World | Ivanhoe</title>
+  <script type="module" src="/doma-world-staging/preview.mjs"></script>
+  <link rel="stylesheet" crossorigin href="/doma-world-staging/assets/index-DjlzVxNI.css">
+</head>
+<body>
+<header>
+  <h1>DOMA<i></i> <span>World</span></h1>
+  <form id="search-form" role="search">
+    <input id="query" aria-label="Search Ivanhoe addresses" type="search" placeholder="Search Demonstration Lane" maxlength="100" autocomplete="off" required>
+    <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    <div class="matches"><p id="search-status" role="status"></p><ul id="results"></ul></div>
+  </form>
+  <nav aria-label="Navigation mode">
+    <button id="explore" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Explore</button>
+    <button id="drive" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="m3 11 3-7h12l3 7v7H3zm0 0h18M6 18v2m12-2v2M6 14h2m8 0h2"/></svg>Drive</button>
+  </nav>
+  <select id="dataset" aria-label="Map dataset"><option value="/">Synthetic demo</option><option value="/?dataset=ivanhoe">Ivanhoe pilot</option></select>
+</header>
+<main>
+  <section class="map" aria-label="Ivanhoe map">
+    <div class="viewport">
+      <div id="map-3d" aria-label="Interactive 3D map"></div>
+      <canvas id="map-2d" aria-label="2D map of roads and parcels" hidden></canvas>
+    </div>
+    <div class="tools">
+      <button id="toggle-map" disabled>Use 2D map</button>
+      <div id="navigation" role="group" aria-label="Explore controls" hidden>
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="recenter" aria-label="Centre selected parcel" title="Centre selected parcel" hidden>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg>
+        </button>
+      </div>
+      <button id="reset" aria-label="Show whole map" title="Show whole map"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
+    </div>
+    <div id="map-message" role="status">Loading Ivanhoe…</div>
+    <div class="key"><b>Ivanhoe</b>Victoria<div><i></i><span id="parcel-legend">Demo parcel</span></div></div>
+  </section>
+  <section id="drive-controls" hidden aria-label="Drive controls">
+    <div class="trip"><strong id="road-name"></strong><p id="drive-position" role="status"></p></div>
+    <label id="route-control" hidden>Route<select id="pilot-route" aria-label="Pilot route"></select></label>
+    <div class="move"><button id="reverse">↓ Reverse</button><button id="forward">↑ Forward</button></div>
+    <div id="junction" hidden aria-label="Junction choices"></div>
+  </section>
+  <aside id="panel" hidden aria-label="Property details">
+    <div class="cap">Property details<button id="close" aria-label="Close property">×</button></div>
+    <div id="property" aria-live="polite"></div>
+    <button id="start">Enter Drive <span>→</span></button>
+  </aside>
+</main>
+<footer><span id="map-credit" hidden>Adapted from State of Victoria · <a href="https://discover.data.vic.gov.au/en_AU/dataset/vicmap-transport-road-line">Vicmap</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span id="date">Synthetic demo · Fictional data</span></footer>
+</body>
+</html>
