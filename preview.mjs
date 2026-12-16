@@ -6,7 +6,7 @@ window.fetch = async (input, options) => {
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return nativeFetch(input, options);
   const key = url.searchParams.get('dataset') === 'ivanhoe' ? 'ivanhoe' : 'demo';
   if (!snapshots.has(key)) {
-    snapshots.set(key, nativeFetch('/doma-world-staging/' + key + '.json').then(response => {
+    snapshots.set(key, nativeFetch('/DOMA-World-Staging/' + key + '.json').then(response => {
       if (!response.ok) throw new Error('Preview snapshot unavailable.');
       return response.json();
     }).catch(error => {
@@ -30,4 +30,4 @@ window.fetch = async (input, options) => {
   return Response.json({error:'Resource not found.'},{status:404});
 };
 
-await import("/doma-world-staging/assets/index-CtIv1Tcl.js");
+await import("/DOMA-World-Staging/assets/index-CtIv1Tcl.js");
